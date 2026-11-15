@@ -1,6 +1,6 @@
 {
   "name": "@markwhen/timeline",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check build-only",
@@ -9,9 +9,10 @@
     "type-check": "vue-tsc --noEmit",
     "bump": "node ./scripts/bumper.js patch",
     "link:parser": "yalc add @markwhen/parser && yalc link @markwhen/parser && npm install",
-    "unlink:parser": "yalc remove @markwhen/parser && npm install"
+    "unlink:parser": "yalc remove @markwhen/parser && npm install",
+    "prepack": "npm run build"
   },
-  "dependencies": {
+  "devDependencies": {
     "@markwhen/parser": "^1.2.0",
     "@markwhen/view-client": "^1.6.2",
     "@squadette/hammerjs": "^2.1.0-pre3",
@@ -21,9 +22,7 @@
     "luxon": "^3.5.0",
     "pinia": "^2.2.2",
     "vue": "^3.5.10",
-    "vue-router": "^4.4.5"
-  },
-  "devDependencies": {
+    "vue-router": "^4.4.5",
     "@types/luxon": "^3.4.2",
     "@types/node": "^18.11.12",
     "@vitejs/plugin-vue": "^5.1.2",
@@ -39,6 +38,15 @@
     "vue-tsc": "^2.1.6"
   },
   "files": [
-    "dist/index.html"
-  ]
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./index.html": "./dist/index.html",
+    "./package.json": "./package.json",
+    "./mw.json": "./dist/mw.json",
+    "./dist/*": "./dist/*"
+  }
 }
