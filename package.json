@@ -1,6 +1,10 @@
 {
   "name": "@markwhen/timeline",
   "version": "1.4.6",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mark-when/timeline.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check build-only",
