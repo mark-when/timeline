@@ -2,8 +2,10 @@ import { useCollapseStore } from "@/Timeline/collapseStore";
 import type { Path } from "@markwhen/parser";
 import type { MaybeRef } from "@vueuse/core";
 import { computed, unref } from "vue";
-import { useTimelineStore } from "../../timelineStore";
 import { useNodeStore } from "../../useNodeStore";
+
+export const eventRowHeight = 30;
+export const nodeTop = (numAbove: number) => 100 + numAbove * eventRowHeight;
 
 export const useNodePosition = (path: MaybeRef<Path>) => {
   const collapseStore = useCollapseStore();
@@ -22,7 +24,7 @@ export const useNodePosition = (path: MaybeRef<Path>) => {
         : unref(path).join(",")
     )!;
 
-    return 100 + numAbove * 30;
+    return nodeTop(numAbove);
   });
 
   return { top, isCollapsed };

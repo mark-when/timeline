@@ -239,6 +239,10 @@ export const useTimelineStore = defineStore("timeline", () => {
     () => (a: DateTime, b: DateTime) =>
       (b.diff(a).as(diffScale) * pageScale.value) / 24
   );
+  const eventBarDimensions = ({ fromDateTime, toDateTime }: DateRange) => ({
+    left: distanceFromBaselineLeftmostDate.value(fromDateTime),
+    width: Math.max(10, distanceBetweenDates.value(fromDateTime, toDateTime)),
+  });
   const scalelessDistanceFromReferenceDate = computed(
     () => (a: DateTime) => a.diff(referenceDate.value).as(diffScale)
   );
@@ -431,6 +435,7 @@ export const useTimelineStore = defineStore("timeline", () => {
     hoveringEventPaths,
     isDetailEventPath,
     distanceFromBaselineLeftmostDate,
+    eventBarDimensions,
 
     // actions
     setDetailEventPath,

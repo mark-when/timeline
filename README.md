@@ -19,6 +19,18 @@ The timeline will run from port 6180 and will automatically be detected by Merid
 
 If you wanted to change this preview panel you can merely edit `public/mw.json`.
 
+## Dependency arrows
+
+The timeline and Gantt views draw an arrow from the end of one event to the
+start of its dependent event. Use Markwhen's relative dates to define the link.
+
+```text
+2026-12-06 / 2026-12-09: Task 1
+id: task1
+
+after !task1 3 days: Task 2
+```
+
 ## Building
 
 `npm run build`
