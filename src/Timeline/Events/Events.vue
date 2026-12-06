@@ -4,6 +4,7 @@ import { computed } from "vue";
 import NewEvent from "./NewEvent/NewEvent.vue";
 import { useNodeStore } from "../useNodeStore";
 import EventNodeRow from "./EventNodeRow.vue";
+import EventDependencies from "./EventDependencies.vue";
 import type { Path } from "@markwhen/parser";
 import GanttSidebar from "../Gantt/GanttSidebar.vue";
 import Section from "./Section/Section.vue";
@@ -66,6 +67,7 @@ const mousemove = (e: MouseEvent) => {
   >
     <Section v-bind="props(path, eventy)"></Section>
   </template>
+  <EventDependencies />
   <template
     v-for="{ path, eventy, key } in nodeStore.visibleNodes[0]"
     :key="key"

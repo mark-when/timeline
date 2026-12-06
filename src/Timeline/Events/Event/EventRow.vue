@@ -18,7 +18,7 @@ import MoveWidgets from "./Edit/MoveWidgets.vue";
 import type { EventPath } from "@/Timeline/paths";
 import Fade from "@/Transitions/Fade.vue";
 import { recurrenceLimit } from "@/Timeline/timelineStore";
-import { useNodePosition } from "../composables/useNodePosition";
+import { eventRowHeight, useNodePosition } from "../composables/useNodePosition";
 
 const props = defineProps<{
   path: EventPath;
@@ -151,22 +151,9 @@ const expandedRecurrence = computed(() =>
   )
 );
 
-const dimensions = computed(() => {
-  const left = timelineStore.distanceFromBaselineLeftmostDate(
-    range.value.fromDateTime
-  );
-
-  const width = timelineStore.distanceBetweenDates(
-    range.value.fromDateTime,
-    range.value.toDateTime
-  );
-  const scaledWidth = Math.max(10, width);
-
-  return {
-    left,
-    width: scaledWidth,
-  };
-});
+const dimensions = computed(() =>
+  timelineStore.eventBarDimensions(range.value)
+);
 
 const left = computed(() => {
   return dimensions.value.left;
@@ -197,7 +184,7 @@ const isGantt = computed(() => timelineStore.mode === "gantt");
 const styleObj = computed(() => {
   let obj = {
     top: `${top.value}px`,
-    height: `30px`,
+    height: `${eventRowHeight}px`,
     transition: `top 200ms cubic-bezier(0.4, 0, 0.2, 1)`,
   } as any;
   obj.left = isGantt.value ? "0px" : `${left.value}px`;
